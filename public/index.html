@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCスペック診断</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🖥️ PCスペック診断</h1>
+      <p class="subtitle">あなたのPCを本音で評価します</p>
+    </header>
+
+    <main>
+      <div id="diagram-container">
+        <!-- 放射状の評価カード（JSで動的生成） -->
+        <div id="cards-layer"></div>
+
+        <!-- SVGキャンバス（線描画用） -->
+        <svg id="lines-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- 中央PCアイコン -->
+        <div id="pc-center">
+          <svg id="pc-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- モニタ -->
+            <rect x="10" y="5" width="100" height="65" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="15" y="10" width="90" height="55" rx="2" fill="#0f172a"/>
+            <!-- 画面の輝き -->
+            <rect x="15" y="10" width="90" height="55" rx="2" fill="url(#screenGrad)" opacity="0.6"/>
+            <!-- スタンド -->
+            <rect x="50" y="70" width="20" height="10" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <rect x="35" y="80" width="50" height="6" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <!-- ターミナル風テキスト -->
+            <text x="60" y="32" font-family="monospace" font-size="8" fill="#38bdf8" text-anchor="middle">$ ./diagnose</text>
+            <text x="60" y="44" font-family="monospace" font-size="6" fill="#4ade80" text-anchor="middle">scanning...</text>
+            <text x="60" y="55" font-family="monospace" font-size="5" fill="#94a3b8" text-anchor="middle">████████░░ 80%</text>
+            <defs>
+              <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:0.1"/>
+                <stop offset="100%" style="stop-color:#818cf8;stop-opacity:0.05"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div id="pc-label">あなたのPC</div>
+        </div>
+      </div>
+
+      <div id="controls">
+        <button id="scan-btn" onclick="startScan()">
+          <span class="btn-icon">⚡</span>
+          PCスペックを診断する
+        </button>
+        <p id="status-text"></p>
+      </div>
+
+      <div id="overall-panel" class="hidden">
+        <div id="overall-title"></div>
+        <div id="overall-comment"></div>
+        <div id="score-bar-container"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

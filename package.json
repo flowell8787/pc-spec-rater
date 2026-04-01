@@ -1,0 +1,14 @@
+{
+  "name": "pc-spec-rater",
+  "version": "1.0.0",
+  "description": "PCスペックをユーモアたっぷりに評価するWebアプリ",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "systeminformation": "^5.22.0"
+  }
+}
